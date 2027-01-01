@@ -32,12 +32,12 @@ export function newBean({ name, roast, roastedOn }, now = Date.now()) {
 export const roundShots = (bean) => bean.shots.filter((s) => s.round === bean.round);
 export const lastShot = (bean) => roundShots(bean).at(-1) ?? null;
 
-/** Save the pulled shot, then work out what comes next. */
+/** Save the pulled shot in whole grams, as the scale shows them, then work out what comes next. */
 export function logShot(bean, { time, yield: grams }, burr, now = Date.now()) {
   const { grind, yield: targetYield, temp } = bean.settings;
   bean.shots.push({
     at: now, round: bean.round, phase: bean.phase, grind, targetYield, temp, burr,
-    time, yield: grams, firstDrip: bean.draft?.firstDrip ?? null,
+    time, yield: Math.round(grams), firstDrip: bean.draft?.firstDrip ?? null,
   });
   bean.draft = null;
   if (bean.phase === 'taste') { bean.at = 'taste'; return; }

@@ -1,6 +1,6 @@
 // Saves the whole app on the phone so it opens with no signal.
 // VERSION is filled in by `npm run stamp`; a new value is what delivers an update.
-const VERSION = 'f5a70f45a9';
+const VERSION = 'd04504fb07';
 const PREFIX = 'espresso-dial-in-';
 const CACHE = PREFIX + VERSION;
 const FILES = [

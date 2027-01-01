@@ -112,6 +112,14 @@ test('a good taste saves the recipe; undo brings the old one back', () => {
   assert.deepEqual(t.bean.recipe, first); assert.equal(t.bean.at, 'log');
 });
 
+test('weights and yield targets are always whole grams', () => {
+  const t = ready(); sip(t, 'sour', 'ok'); follow(t); pull(t, 38, 40.5);
+  assert.equal(Store.lastShot(t.bean).yield, 41);
+  for (const e of ['bitter', 'sour', 'bitter', 'sour']) {
+    assert.ok(Number.isInteger(sip(t, e, 'ok').to)); follow(t); pull(t, 38);
+  }
+});
+
 test('undo returns to the settings and stage of that shot', () => {
   const t = fresh(); pull(t, 20); follow(t); pull(t, 32); assert.equal(t.bean.phase, 'taste');
   Store.undoShot(t.state, t.bean);

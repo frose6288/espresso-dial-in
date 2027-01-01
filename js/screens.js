@@ -6,7 +6,7 @@ import {
 import { roundShots, lastShot } from './store.js';
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const g = (n) => `${Number(n.toFixed(1))} g`;
+const g = (n) => `${Math.round(n)} g`;
 const secs = (n) => `${Math.round(n)} s`;
 const date = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 const tempText = (n) => (n === 0 ? 'Default' : `${Math.abs(n)} step${Math.abs(n) > 1 ? 's' : ''} ${n > 0 ? 'warmer' : 'cooler'}`);
@@ -115,7 +115,7 @@ export const SETUP = [
 ];
 
 export const PREP = [
-  () => `<h1>Weigh the beans</h1>${big(DOSE, 'grams of beans')}<p>Keep the hopper empty and pour in only these beans. This keeps every dose the same, which the grinder’s timer can’t do.</p>`,
+  () => `<h1>Weigh the beans</h1>${big(DOSE, 'grams of beans')}<p>Keep the hopper empty and pour in only these beans. This keeps every dose the same, which the grinder’s timer can’t do.</p>${note(`Near the end, add beans one or two at a time and stop as soon as the scale changes to ${DOSE}. Doing it the same way each time keeps your doses close.`)}`,
   () => `<h1>Grind it all</h1>${list([
     'Fit the dosing funnel and push the portafilter into the grinder cradle.',
     '<b>Press and hold</b> to grind.',
@@ -136,7 +136,7 @@ export function quickPrep(bean) {
   return `<h1>Get the next shot ready</h1>
     <div class="trio"><div><small>Grind</small><b>${grind}</b></div><div><small>Dose</small><b>${DOSE} g</b></div><div><small>Stop at</small><b>${target} g</b></div></div>
     ${temp ? `<p>Shot temperature: <b>${tempText(temp)}</b></p>` : ''}
-    ${list([`Check the grind is on ${grind}.`, `Weigh ${DOSE} g of beans into the empty hopper.`, 'Grind until it’s all through.', 'Tap 2 or 3 times, then tamp the same way as before.', 'Run a short rinse, then lock in.'])}
+    ${list([`Check the grind is on ${grind}.`, `Weigh ${DOSE} g of beans, stopping as soon as the scale changes to ${DOSE}, and pour them into the empty hopper.`, 'Grind until it’s all through.', 'Tap 2 or 3 times, then tamp the same way as before.', 'Run a short rinse, then lock in.'])}
     <button class="link" data-act="detail">Show me each step again</button>`;
 }
 
@@ -171,7 +171,7 @@ export function log(bean) {
   const d = bean.draft;
   return `<h1>How did it come out?</h1>
     ${stepper('time', 'Shot time', d.time, 's', 'Use the machine’s timer if it’s different')}
-    ${stepper('yield', 'Coffee in the cup', Number(d.yield).toFixed(1), 'g', `You were aiming for ${bean.settings.yield} g`)}
+    ${stepper('yield', 'Coffee in the cup', Math.round(d.yield), 'g', `You were aiming for ${bean.settings.yield} g`)}
     <div class="foot">${btn('log', 'Save this shot')}${btn('discard', 'Something went wrong, pull it again', 'quiet')}</div>`;
 }
 

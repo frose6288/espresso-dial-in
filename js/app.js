@@ -163,10 +163,10 @@ function ask(title, text, yes) {
   return new Promise((done) => { box.addEventListener('close', () => done(box.returnValue === 'yes'), { once: true }); });
 }
 
-const RANGE = { time: [1, 120, 1], yield: [1, 120, 0.5] };
+const RANGE = { time: [1, 120, 1], yield: [1, 120, 1] };
 function nudge(bean, key, direction) {
   const [lo, hi, step] = RANGE[key];
-  bean.draft[key] = Math.min(hi, Math.max(lo, bean.draft[key] + direction * step));
+  bean.draft[key] = Math.min(hi, Math.max(lo, Math.round(bean.draft[key]) + direction * step));
 }
 
 const ACTIONS = {
